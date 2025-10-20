@@ -2,6 +2,9 @@
   --bg-color: #050510;
   --text-color: #e8f1ff;
   --accent-color: #5b8dff;
+  --card-bg: rgba(12, 16, 40, 0.78);
+  --card-border: rgba(91, 141, 255, 0.35);
+  --glow: rgba(91, 141, 255, 0.55);
 }
 
 * {
@@ -20,19 +23,221 @@ body {
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 2rem;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 4vw, 3rem);
   animation: fadeIn 1.6s ease-in forwards;
   opacity: 0;
 }
 
+.page {
+  width: min(1100px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.hero {
+  text-align: center;
+  display: grid;
+  gap: 0.75rem;
+}
+
 .hero h1 {
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
   font-weight: 600;
   letter-spacing: 0.05em;
-  text-shadow: 0 0 12px rgba(91, 141, 255, 0.7),
-    0 0 30px rgba(149, 74, 255, 0.5);
+  text-shadow: 0 0 14px rgba(91, 141, 255, 0.7),
+    0 0 32px rgba(149, 74, 255, 0.5);
+}
+
+.hero p {
+  color: rgba(232, 241, 255, 0.76);
+  font-size: clamp(1rem, 2.3vw, 1.2rem);
+}
+
+.crypto-section {
+  background: linear-gradient(145deg, rgba(7, 10, 26, 0.7), rgba(10, 16, 36, 0.35));
+  border: 1px solid rgba(91, 141, 255, 0.15);
+  border-radius: 24px;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.4);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: clamp(1.5rem, 4vw, 2rem);
+}
+
+.section-header h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+  font-weight: 600;
+}
+
+.section-subtitle {
+  color: rgba(232, 241, 255, 0.6);
+  font-size: 0.95rem;
+}
+
+.crypto-grid {
+  display: grid;
+  gap: clamp(1.2rem, 3vw, 1.75rem);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.crypto-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 0 25px rgba(91, 141, 255, 0.25), 0 0 60px rgba(149, 74, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: cardFade 0.8s ease forwards;
+}
+
+.crypto-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(91, 141, 255, 0.6), rgba(149, 74, 255, 0.45));
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.crypto-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.card-header img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(91, 141, 255, 0.1);
+  padding: 0.35rem;
+}
+
+.card-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.card-title h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.card-title span {
+  font-size: 0.95rem;
+  color: rgba(232, 241, 255, 0.7);
+}
+
+.card-price {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 120px;
+}
+
+.chart-wrapper canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.card-footer {
+  font-size: 0.85rem;
+  color: rgba(232, 241, 255, 0.6);
+}
+
+.error-state {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background: rgba(12, 16, 40, 0.8);
+  border: 1px solid rgba(255, 95, 109, 0.4);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.error-state h3 {
+  font-size: 1.1rem;
+}
+
+.error-state p {
+  color: rgba(232, 241, 255, 0.7);
+  line-height: 1.4;
+}
+
+.error-hint {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Loading placeholder styles */
+.skeleton-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.08));
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: 999px;
+}
+
+.skeleton.avatar {
+  width: 46px;
+  height: 46px;
+}
+
+.skeleton.text {
+  height: 14px;
+  width: 70%;
+}
+
+.skeleton.text.short {
+  width: 40%;
+}
+
+.skeleton.price {
+  width: 50%;
+  height: 18px;
+}
+
+.skeleton.chart {
+  border-radius: 12px;
+  height: 120px;
+}
+
+.skeleton.footer {
+  height: 12px;
+  width: 60%;
 }
 
 @keyframes fadeIn {
@@ -43,5 +248,35 @@ body {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes cardFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 1.5rem;
+  }
+
+  .crypto-card {
+    padding: 1rem;
+  }
+
+  .chart-wrapper {
+    height: 110px;
   }
 }
